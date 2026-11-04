@@ -26,7 +26,15 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
+    // The early-access dialog (EarlyAccess.tsx) holds the page still while it is open.
+    const pause = () => lenis.stop();
+    const resume = () => lenis.start();
+    window.addEventListener("ea:open", pause);
+    window.addEventListener("ea:close", resume);
+
     return () => {
+      window.removeEventListener("ea:open", pause);
+      window.removeEventListener("ea:close", resume);
       gsap.ticker.remove(raf);
       lenis.destroy();
     };

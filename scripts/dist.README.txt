@@ -1,0 +1,58 @@
+Influenza AI website: the production build
+==========================================
+
+This folder is the whole site, ready to run. It is a Node.js app (Next.js, "standalone"), not a folder of plain
+files, because the early-access form sends email from the server.
+
+Needs: Node.js 20 or newer on the server.
+
+
+Put it on a server
+------------------
+1. Copy this whole folder to the server, including the hidden ".next" folder inside it (turn on "show hidden
+   files" in a file manager).
+2. Copy ".env.example" to ".env" and type the mailbox password between the double quotes. The rest is filled in.
+3. Start it:
+
+       node --env-file=.env server.js
+
+   It listens on port 3000 (or PORT) on every address (or HOSTNAME). Keep it running with your host's Node app
+   tool, or with a process manager such as pm2 or systemd.
+4. Put HTTPS in front of it for influenza.app. With Caddy:
+
+       influenza.app, www.influenza.app {
+           encode zstd gzip
+           reverse_proxy 127.0.0.1:3000
+       }
+
+   With cPanel's "Setup Node.js App": application root = this folder, startup file = server.js, and add the
+   variables from .env under "Environment variables" (there, without quotes).
+
+
+Check it
+--------
+   https://influenza.app/            the page
+   https://influenza.app/privacy/    the privacy policy (the address Play Console is given)
+   Press "Google Play" on the page and send the form with your own email address. You should get the
+   confirmation, and the mailbox in EARLY_ACCESS_NOTIFY_TO (by default admin@influenza.app) should get a note
+   saying who asked. That note is the list of people to add to Google Play's testers or to TestFlight.
+
+
+If the form complains
+---------------------
+"Early access is not open from this page right now"
+    The mail settings are missing: SMTP_HOST, SMTP_USER and SMTP_PASS must all be set where the server runs.
+"We could not save your request just now"
+    The mail server refused the message. Check the password (in double quotes in .env), the port (465 is
+    TLS at once, 587 is STARTTLS) and that the mailbox can send mail.
+"We could not reach the server"
+    The page is not being served by this app (for example the files were copied to plain web hosting).
+The page does not open from outside the server
+    Some servers pre-set a variable called HOSTNAME to the machine's own name, and the site then listens only
+    there. Start it with HOSTNAME=0.0.0.0 (or 127.0.0.1 when a web server in front of it is on the same machine).
+
+
+Somewhere else
+--------------
+Vercel runs this same code without this folder: import the GitHub repository, add the variables from
+.env.example under Settings, Environment Variables, and add influenza.app under Domains.

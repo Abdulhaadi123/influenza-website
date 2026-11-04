@@ -28,6 +28,7 @@ const SECTIONS: [string, string][] = [
   ["short", "The short version"],
   ["collect", "What we collect"],
   ["permissions", "Camera and photos"],
+  ["early-access", "The early-access list (our website)"],
   ["use", "How we use it"],
   ["share", "Who handles it for us"],
   ["keep", "How long we keep it"],
@@ -46,8 +47,8 @@ export default function PrivacyPage() {
       updated={LEGAL_UPDATED}
       lead={
         <>
-          {BRAND} lets you design an AI influencer and make images and videos of them. This page explains what the app and
-          our servers handle, who helps us with it, how long we keep it, and how you can have it deleted.
+          {BRAND} lets you design an AI influencer and make images and videos of them. This page explains what the app, our
+          website and our servers handle, who helps us with it, how long we keep it, and how you can have it deleted.
         </>
       }
     >
@@ -61,9 +62,10 @@ export default function PrivacyPage() {
 
       <h2 id="who">Who we are</h2>
       <p>
-        The {BRAND} app (Android package <code>{APP_PACKAGE}</code>) is run by <strong>{OPERATOR_NAME}</strong> (“we”, “us”),
-        entity ID {OPERATOR_ENTITY_ID}, {OPERATOR_ADDRESS}. We decide why and how your information is used, so we are the one
-        responsible for it. You can reach us at <Mail /> or by post at that address.
+        The {BRAND} app (Android package <code>{APP_PACKAGE}</code>) and this website are run by{" "}
+        <strong>{OPERATOR_NAME}</strong> (“we”, “us”), entity ID {OPERATOR_ENTITY_ID}, {OPERATOR_ADDRESS}. We decide why and
+        how your information is used, so we are the one responsible for it. You can reach us at <Mail /> or by post at that
+        address.
       </p>
 
       <h2 id="short">The short version</h2>
@@ -72,6 +74,10 @@ export default function PrivacyPage() {
         <li>There are no ads. We do not sell or rent your information, and we do not track you across other apps or websites. The app has no advertising or analytics tools in it.</li>
         <li>Your uploads and results are kept in private storage and open only to your account. Content that our automatic checks flag, or that someone reports, can be looked at by our team.</li>
         <li>To make an image or a video, the text and pictures you send are processed by AI services that work for us. They are named in “Who handles it for us” below.</li>
+        <li>
+          If you ask for early access on our website, we use your email address to write to you about that, and for nothing else.
+          The website has no cookies, analytics or advertising tools. <a href="#early-access">More below</a>.
+        </li>
         <li>
           You can delete your account, and everything in it, from <strong>Settings → Delete account</strong> in the app, or by email.{" "}
           <a href="/delete-account/">How to delete your account</a>.
@@ -151,6 +157,26 @@ export default function PrivacyPage() {
         Android’s settings; the rest of the app keeps working, but you cannot add files that way.
       </p>
 
+      <h2 id="early-access">The early-access list (our website)</h2>
+      <p>
+        When you ask for early access on our website, with the Google Play or App Store button, we collect your email
+        address, the name you choose to give (it is optional), the store you chose, and the time. We use them to send you a
+        confirmation, to add you to the testers for that store, and to write to you when your place is ready. We use them for
+        nothing else, and we do not sell or share them.
+      </p>
+      <p>
+        Your request reaches us as an email to our own mailbox, and that mailbox is where we keep it: there is no separate
+        database. Our email provider and the company that hosts the website handle it for us, and they also see what every
+        website sees, such as your IP address and the time of the request. The website itself sets no cookies and uses no
+        analytics or advertising tools.
+      </p>
+      <p>
+        We keep your request until you ask us to delete it, or until we close the early-access list, when we delete it. To be
+        taken off the list, reply to the confirmation email or write to <Mail subject="Remove me from early access" />; we do it
+        within {DELETION_REPLY_DAYS} days. If you are in the European Economic Area or the United Kingdom, the ground we rely
+        on is your consent, which you can withdraw at any time in the same way.
+      </p>
+
       <h2 id="use">How we use it</h2>
       <ul>
         <li><strong>To give you the service:</strong> sign you in, make the images and videos you ask for, keep your gallery, and count your credits.</li>
@@ -193,8 +219,8 @@ export default function PrivacyPage() {
           phone and tells us who you are (see “Account details”); what Google itself receives is described in Google’s privacy
           policy.
         </li>
-        <li><strong>An email delivery service</strong> sends the confirmation and password-reset emails, so it receives your email address and the message.</li>
-        <li><strong>Our server hosting provider</strong> runs the servers the service lives on.</li>
+        <li><strong>An email delivery service</strong> sends the confirmation, password-reset and early-access emails, so it receives your email address and the message.</li>
+        <li><strong>Our server hosting providers</strong> run the servers the service and the website live on.</li>
       </ul>
       <p>
         We may also disclose information when the law requires it, to protect people’s safety (for example when content

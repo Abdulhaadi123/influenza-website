@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Logo, LogoMark } from "@/components/Logo";
 import Tilt from "@/components/Tilt";
-import { CONTACT_EMAIL, FAQ, LOOKS, OPERATOR_NAME, PACKS, PLAY_STORE_URL, USE_CASES, earlyAccessHref } from "@/lib/site";
+import { EarlyAccessButton, StoreButtons } from "@/components/EarlyAccess";
+import { CONTACT_EMAIL, FAQ, LOOKS, OPERATOR_NAME, PACKS, USE_CASES } from "@/lib/site";
 
 /*
  * The brand page under the chapters: plain scrolling sections in the same
@@ -280,19 +281,10 @@ export function GetApp() {
             Be first in line.
           </h2>
           <p data-reveal className="mt-6 max-w-[36ch] text-lg leading-relaxed text-dim md:text-xl">
-            Influenza AI is in early testing on Android. Ask for early access and we will get back to you.
+            Influenza AI is in early testing. Pick your store, leave your email, and we will add you shortly.
           </p>
-          <div data-reveal className="mt-10 flex flex-wrap items-center gap-3">
-            <a className="btn-primary" href={earlyAccessHref}>
-              Ask for early access
-            </a>
-            {PLAY_STORE_URL ? (
-              <a className="btn-quiet" href={PLAY_STORE_URL}>
-                Get it on Google Play
-              </a>
-            ) : (
-              <span className="btn-quiet cursor-default text-dim">Coming soon to Google Play</span>
-            )}
+          <div data-reveal className="mt-10">
+            <StoreButtons />
           </div>
         </div>
         <div data-reveal className="relative order-1 md:order-2">
@@ -327,9 +319,13 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
       <ul className="mt-4 space-y-3">
         {links.map(([label, href]) => (
           <li key={label}>
-            <a className="text-dim transition-colors hover:text-ink" href={href}>
-              {label}
-            </a>
+            {href === "#early-access" ? (
+              <EarlyAccessButton className="text-left text-dim transition-colors hover:text-ink">{label}</EarlyAccessButton>
+            ) : (
+              <a className="text-dim transition-colors hover:text-ink" href={href}>
+                {label}
+              </a>
+            )}
           </li>
         ))}
       </ul>
@@ -373,13 +369,13 @@ export function Footer() {
           title="Contact"
           links={[
             [CONTACT_EMAIL, `mailto:${CONTACT_EMAIL}`],
-            ["Early access", "#get"],
+            ["Early access", "#early-access"],
           ]}
         />
       </div>
       <div className={`${wrap} mt-14 flex flex-col gap-2 text-xs text-faint md:flex-row md:justify-between`}>
         <p>© 2026 {OPERATOR_NAME}. Influenza AI is made by {OPERATOR_NAME}.</p>
-        <p>Images on this page are AI-generated. Google Play is a trademark of Google LLC.</p>
+        <p>Images on this page are AI-generated. Google Play is a trademark of Google LLC. App Store is a service mark of Apple Inc.</p>
       </div>
       <p
         aria-hidden="true"

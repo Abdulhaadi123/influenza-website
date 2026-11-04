@@ -16,12 +16,20 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Influenza AI: create your own AI influencer",
   description:
-    "Create AI influencers, produce product videos and bring them to life with motion. Coming soon to Android.",
+    "Create AI influencers, produce product videos and bring them to life with motion. Coming soon to Google Play and the App Store.",
   applicationName: "Influenza AI",
   openGraph: {
-    title: "Influenza AI",
+    title: "Influenza AI: create your own AI influencer",
     description: "Create AI influencers, produce product videos and bring them to life with motion.",
+    siteName: "Influenza AI",
     type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Influenza AI: an AI influencer in a neon-lit studio" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Influenza AI: create your own AI influencer",
+    description: "Create AI influencers, produce product videos and bring them to life with motion.",
+    images: ["/og.png"],
   },
 };
 

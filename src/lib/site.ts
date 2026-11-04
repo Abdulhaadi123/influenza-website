@@ -5,18 +5,22 @@
  * mobile app's screens, packs and prices from PROJECT_STATUS.md, privacy and deletion
  * behaviour from backend/README.md and backend/api/account/delete.js.
  *
- *   SITE_URL             where the site is published (Vercel); Play Console links to its pages.
- *   PLAY_STORE_URL       empty while the app is in internal testing, so the page says "Coming soon
- *                        to Google Play" instead of linking. Once the store listing is public, set it to
+ *   SITE_URL             where the site is published; the sitemap, the share image and Play Console use it.
+ *   PLAY_STORE_URL       empty while the app is in testing: the Google Play button then opens the early-access
+ *                        form instead of linking. Once the listing is public, set it to
  *                        https://play.google.com/store/apps/details?id=com.aiinfluencer.app
- *   CONTACT_EMAIL        on every legal page and in the footer; deletion requests arrive here.
- *   EARLY_ACCESS_EMAIL   where "Ask for early access" opens a new email (the same inbox).
+ *   APP_STORE_URL        the same for the App Store button; empty until there is an iPhone app to link to.
+ *   CONTACT_EMAIL        on every legal page and in the footer; deletion requests arrive here. It is also
+ *                        the mailbox the early-access form sends from and tells (see lib/server/mail.ts).
  */
 
-export const SITE_URL = "https://influenza-website.vercel.app";
+export const SITE_URL = "https://influenza.app";
 export const PLAY_STORE_URL = "";
-export const CONTACT_EMAIL = "dexterz.iqbalhussain@gmail.com";
-export const EARLY_ACCESS_EMAIL = CONTACT_EMAIL;
+export const APP_STORE_URL = "";
+export const CONTACT_EMAIL = "admin@influenza.app";
+
+/** Where the early-access form posts (app/api/early-access/route.ts), on the same site. */
+export const EARLY_ACCESS_ENDPOINT = "/api/early-access/";
 
 /**
  * The pages Google Play asks for (privacy policy, terms, how to delete an account, support)
@@ -39,14 +43,10 @@ export const OPERATOR_ADDRESS = "412 E Washington Ave, Unit #1158, Washington, N
 export const GOVERNING_LAW = "the State of New Jersey, United States";
 export const BACKUP_RETENTION_DAYS = 30;
 export const DELETION_REPLY_DAYS = 30;
-export const LEGAL_UPDATED = "28 October 2026";
+export const LEGAL_UPDATED = "4 November 2026";
 export const APP_PACKAGE = "com.aiinfluencer.app";
 
 export const BRAND = "Influenza AI";
-
-export const earlyAccessHref = `mailto:${EARLY_ACCESS_EMAIL}?subject=${encodeURIComponent(
-  "Influenza AI early access",
-)}&body=${encodeURIComponent("Hi, I'd like to try Influenza AI on Android when it opens up.")}`;
 
 /**
  * Imagery: the influencer photos come from the app's own Figma design (file
@@ -101,11 +101,11 @@ export const PACKS = [
 export const FAQ = [
   {
     q: "When can I get the app?",
-    a: "Influenza AI is in early testing on Android. Ask for early access and we will get back to you when there is a place for you.",
+    a: "Influenza AI is in early testing. Use the Google Play or App Store button on this page, leave your email, and we will add you shortly and write to you when your place is ready.",
   },
   {
     q: "Which phones does it run on?",
-    a: "Android, through Google Play. That is the only version right now.",
+    a: "Android comes first, through Google Play. For iPhone, ask for early access on the App Store button and we will tell you when a version is ready.",
   },
   {
     q: "How do credits work?",

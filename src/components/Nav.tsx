@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Logo } from "@/components/Logo";
+import { EarlyAccessButton } from "@/components/EarlyAccess";
 
 /**
  * The logo is always there. Section links and the call to action join it
@@ -51,12 +52,11 @@ export default function Nav() {
             Questions
           </a>
         </nav>
-        <a
-          href="#get"
+        <EarlyAccessButton
           className={`rounded-full border border-lavender/40 px-4 py-2 text-sm transition-[opacity,visibility,background-color] duration-500 hover:bg-lavender/10 ${shown}`}
         >
           Get early access
-        </a>
+        </EarlyAccessButton>
       </div>
     </header>
   );

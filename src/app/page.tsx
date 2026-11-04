@@ -1,3 +1,4 @@
+import EarlyAccessProvider from "@/components/EarlyAccess";
 import SmoothScroll from "@/components/SmoothScroll";
 import Nav from "@/components/Nav";
 import RevealOnScroll from "@/components/RevealOnScroll";
@@ -12,30 +13,33 @@ import { Faq, Footer, GetApp, HowItWorks, Manifesto, Packs, Trust, UseCases } fr
 
 /**
  * One scroll, one story: the influencer, then the app's three features as
- * pinned chapters, the real app, and the brand page.
+ * pinned chapters, the real app, and the brand page. The early-access form is
+ * one dialog for the whole page, opened by every "get early access" and store button.
  */
 export default function Home() {
   return (
-    <SmoothScroll>
-      <Nav />
-      <main id="main">
-        <Hero />
-        <Marquee />
-        <Create />
-        <Looks />
-        <Promote />
-        <Motion />
-        <InsideApp />
-        <Manifesto />
-        <UseCases />
-        <HowItWorks />
-        <Packs />
-        <Trust />
-        <Faq />
-        <GetApp />
-      </main>
-      <Footer />
-      <RevealOnScroll />
-    </SmoothScroll>
+    <EarlyAccessProvider>
+      <SmoothScroll>
+        <Nav />
+        <main id="main">
+          <Hero />
+          <Marquee />
+          <Create />
+          <Looks />
+          <Promote />
+          <Motion />
+          <InsideApp />
+          <Manifesto />
+          <UseCases />
+          <HowItWorks />
+          <Packs />
+          <Trust />
+          <Faq />
+          <GetApp />
+        </main>
+        <Footer />
+        <RevealOnScroll />
+      </SmoothScroll>
+    </EarlyAccessProvider>
   );
 }

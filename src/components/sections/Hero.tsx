@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { EarlyAccessButton } from "@/components/EarlyAccess";
 import { prefersReducedMotion } from "@/lib/motion";
 import { INFLUENCER } from "@/lib/site";
 
@@ -167,14 +168,12 @@ export default function Hero() {
               Create an influencer, star them in product videos and bring them to life with motion.
             </p>
             <div className="hero-after mt-6 flex flex-wrap items-center gap-3 md:mt-10">
-              <a href="#get" className="btn-primary">
-                Get early access
-              </a>
+              <EarlyAccessButton className="btn-primary">Get early access</EarlyAccessButton>
               <a href="#create" className="btn-quiet">
                 See how it works
               </a>
             </div>
-            <p className="hero-after mt-4 text-sm text-faint md:mt-6">Coming soon to Android</p>
+            <p className="hero-after mt-4 text-sm text-faint md:mt-6">Coming soon to Google Play and the App Store</p>
           </div>
         </div>
       </div>

@@ -1,11 +1,43 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
-  // A fully static site: `npm run build` writes plain files to out/, which any web server can host.
-  output: "export",
-  // /privacy/ is written as privacy/index.html, so any static host (Caddy's file_server,
-  // S3, Netlify) serves it without a rewrite rule.
+  // `npm run build` writes .next/standalone: a server that needs nothing installed, run with `node server.js`.
+  // `npm run dist` copies it, with its static files, into dist/ (scripts/make-dist.mjs). The early-access form
+  // (app/api/early-access) sends mail from the server, so the site is a Node app now, not a folder of plain files.
+  // Vercel ignores this setting and builds the same code its own way.
+  output: "standalone",
+  // Where the traced files are measured from. Without it Next guesses from the nearest lockfile it can find,
+  // and a stray one in a parent folder moves server.js into a subfolder of the output.
+  outputFileTracingRoot: path.join(__dirname),
+  // /privacy/ is the address Play Console is given, and the one the site links to.
   trailingSlash: true,
+  // Every picture is a ready-sized file in public/img served as it is; nothing uses next/image. Without this
+  // Next copies its image optimiser, sharp, and a 60 MB machine-specific binary for it, into the output.
+  images: { unoptimized: true },
+  // Left out of the output: sharp and its binary (above), and typescript, which is traced in only because this
+  // config is a .ts file and which the running server never needs. What remains is plain JavaScript, so the
+  // folder runs on Linux, Windows and macOS alike.
+  outputFileTracingExcludes: { "*": ["node_modules/sharp/**", "node_modules/@img/**", "node_modules/typescript/**"] },
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+      {
+        // The pictures keep their names when they are replaced, so a day, not a year.
+        source: "/img/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
