@@ -7,6 +7,8 @@ export default function Phone({ src, alt, className = "" }: { src: string; alt: 
       <img
         src={src}
         alt={alt}
+        width={402}
+        height={871}
         loading="lazy"
         decoding="async"
         className="block aspect-[402/871] w-full rounded-[2.1rem] object-cover object-top"

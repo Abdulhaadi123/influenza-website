@@ -134,7 +134,15 @@ export default function Create() {
             className="cr-ref glass absolute bottom-0 right-0 w-[86%] rounded-2xl p-4 md:right-[-8%] md:w-[min(400px,74%)] md:p-5"
           >
             <div className="flex items-center gap-3">
-              <img src={LOOKS[1].src} alt="" loading="lazy" className="h-14 w-11 rounded-lg object-cover object-top" />
+              <img
+                src={LOOKS[1].thumb}
+                alt=""
+                width={320}
+                height={463}
+                loading="lazy"
+                decoding="async"
+                className="h-14 w-11 rounded-lg object-cover object-top"
+              />
               <div>
                 <p className="text-sm text-ink">Reference photo</p>
                 <p className="text-xs text-faint">Features to match</p>
@@ -146,7 +154,7 @@ export default function Create() {
                   key={f}
                   className={`cr-chip ${
                     PICKED.has(f) ? "pick" : ""
-                  } inline-flex items-center gap-1 rounded-full border border-white/15 px-2.5 py-1 text-[0.72rem] text-dim`}
+                  } inline-flex items-center gap-1 rounded-full border border-white/15 px-2.5 py-1 text-xs text-dim`}
                 >
                   {PICKED.has(f) && (
                     <svg viewBox="0 0 12 12" className="tick h-3 w-3 opacity-0" style={{ transform: "scale(0.5)" }} fill="none">

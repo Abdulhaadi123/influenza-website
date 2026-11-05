@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
   // Every picture is a ready-sized file in public/img served as it is; nothing uses next/image. Without this
   // Next copies its image optimiser, sharp, and a 60 MB machine-specific binary for it, into the output.
   images: { unoptimized: true },
+  // Do not turn on `experimental.inlineCss`: it puts the stylesheet into the page, where the font's relative
+  // url(../media/…) then resolves against the page's address (/media/…, a 404) and the site loses its typeface.
   // Left out of the output: sharp and its binary (above), and typescript, which is traced in only because this
   // config is a .ts file and which the running server never needs. What remains is plain JavaScript, so the
   // folder runs on Linux, Windows and macOS alike.
@@ -29,6 +31,8 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          // HTTPS only, for a year. Browsers ignore it over plain http, so it does no harm on localhost.
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
         ],
       },
       {

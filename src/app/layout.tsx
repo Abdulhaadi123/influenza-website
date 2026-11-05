@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { SITE_URL } from "@/lib/site";
+import { BRAND, CONTACT_EMAIL, OPERATOR_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Sora (SIL Open Font License), self-hosted: a geometric grotesque close to the
@@ -38,6 +38,15 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+// Who is behind the site, for search engines: the company, and the product's own site. Only facts the page states.
+const JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: OPERATOR_NAME, url: SITE_URL, email: CONTACT_EMAIL, brand: { "@type": "Brand", name: BRAND } },
+    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: BRAND, inLanguage: "en", publisher: { "@id": `${SITE_URL}/#organization` } },
+  ],
+}).replace(/</g, "\\u003c");
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={sora.variable}>
@@ -51,6 +60,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <div className="glows" aria-hidden="true" />
         {children}
         <div className="grain" aria-hidden="true" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
       </body>
     </html>
   );

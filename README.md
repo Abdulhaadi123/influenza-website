@@ -57,6 +57,18 @@ Someone then adds the address to Google Play's testers (Testing → Closed testi
 TestFlight. When `PLAY_STORE_URL` / `APP_STORE_URL` in `src/lib/site.ts` are set, the two buttons
 become plain links to the store and stop opening the form.
 
+Both stores are treated alike everywhere: the same two buttons, the same fields and words, an equal share
+of the page. Only the hint under the email field differs (a Google account for Android, an invitation for
+iPhone), because the two lists really are filled in differently. The buttons carry a plain phone icon,
+not the stores' own badges: Apple's and Google's badge rules are strict, so switch to the official
+badges (artwork from each store's marketing-resources page) when the listings go live. The word "Android"
+and "iPhone" appear in the form, so the footer carries both companies' trademark notices.
+
+How the dialog behaves: its header and footer stay put and only the middle scrolls, with a slim scroll
+bar inside the card; on a phone it is a sheet from the bottom edge. Escape, the backdrop and the close
+button all close it; Tab stays inside it; a link to `#early-access` opens it. A second click while a
+request is in flight is ignored.
+
 ### Settings (environment variables)
 
 The same names as the app's own server uses, so that block can be pasted in. Never in the code:
@@ -160,6 +172,10 @@ advice.
   Figma design ("Influenza App"). A designer's monogram on the black handbag was painted
   out (it resembled a real fashion brand's logo). Confirm the designer's images may be used
   publicly.
+- `look-*-sm.webp`: 320 px wide copies of the four looks, for the places that show them tiny (the
+  marquee's circles, the hero chip, the reference-photo thumbnail). They are generated: after
+  replacing a `look-*.webp`, run `node scripts/make-thumbs.mjs`. `look-seated.webp` had its nose
+  retouched (the original is in `../influenza-site-assets/work/look-seated.original.webp`).
 - `app-profile/videos/motion/gallery.webp`: real app screenshots (influencer "Nova Prime").
 - `app-home.webp`, `app-create.webp`: the design's frames; the "Pro" badge was removed from
   Home because the app has no Pro tier.

@@ -21,9 +21,12 @@ export default function Marquee() {
                   {word}
                 </span>
                 <img
-                  src={look.src}
+                  src={look.thumb}
                   alt=""
+                  width={320}
+                  height={468}
                   loading="lazy"
+                  decoding="async"
                   className="h-[14vw] w-[14vw] rounded-full object-cover object-top ring-1 ring-white/20 md:h-[8vw] md:w-[8vw]"
                 />
               </Fragment>

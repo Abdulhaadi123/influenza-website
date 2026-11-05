@@ -56,11 +56,32 @@ export const BRAND = "Influenza AI";
  */
 export const INFLUENCER = "Nova Prime";
 
+/** `thumb` is a 320 px wide copy of `src`, for the places that show the picture tiny (circles, chips, thumbnails). */
 export const LOOKS = [
-  { src: "img/look-neon.webp", label: "Neon studio", alt: "The influencer in a black suit with glowing lapels, in a neon-lit studio" },
-  { src: "img/look-beige.webp", label: "Tailored beige", alt: "The same influencer in a beige trouser suit, holding a white handbag" },
-  { src: "img/look-seated.webp", label: "Lounge", alt: "The same influencer seated in a cream suit, smiling at the camera" },
-  { src: "img/look-white.webp", label: "All white", alt: "The same influencer seated in a white suit" },
+  {
+    src: "img/look-neon.webp",
+    thumb: "img/look-neon-sm.webp",
+    label: "Neon studio",
+    alt: "The influencer in a black suit with glowing lapels, in a neon-lit studio",
+  },
+  {
+    src: "img/look-beige.webp",
+    thumb: "img/look-beige-sm.webp",
+    label: "Tailored beige",
+    alt: "The same influencer in a beige trouser suit, holding a white handbag",
+  },
+  {
+    src: "img/look-seated.webp",
+    thumb: "img/look-seated-sm.webp",
+    label: "Lounge",
+    alt: "The same influencer seated in a cream suit, smiling at the camera",
+  },
+  {
+    src: "img/look-white.webp",
+    thumb: "img/look-white-sm.webp",
+    label: "All white",
+    alt: "The same influencer seated in a white suit",
+  },
 ];
 
 /** Phone screens, in the order someone meets them in the app. */
@@ -113,7 +134,7 @@ export const FAQ = [
   },
   {
     q: "Is it a subscription?",
-    a: "No. Credit packs are one-time purchases through Google Play. Google Play shows the price in your currency before you pay.",
+    a: "No. Credit packs are one-time purchases made inside the app, through your phone's store. The store shows the price in your currency before you pay.",
   },
   {
     q: "Who can see what I make?",

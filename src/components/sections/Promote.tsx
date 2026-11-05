@@ -132,9 +132,9 @@ export default function Promote() {
           {/* what you give the app */}
           <div
             aria-hidden="true"
-            className="pr-product glass absolute left-0 top-[6%] flex items-center gap-3 rounded-2xl p-2.5 pr-4 md:left-[-4%] md:top-[12%] md:p-3 md:pr-5"
+            className="pr-product glass absolute left-0 top-[6%] flex items-center gap-3 rounded-2xl p-2.5 pr-4 md:left-[4%] md:top-[8%] md:p-3 md:pr-5 wide:left-[-4%] wide:top-[12%]"
           >
-            <img src="img/product-bag.webp" alt="" className="h-14 w-10 rounded-lg object-cover md:h-16 md:w-12" />
+            <img src="img/product-bag.webp" alt="" width={200} height={300} loading="lazy" decoding="async" className="h-14 w-10 rounded-lg object-cover md:h-16 md:w-12" />
             <div>
               <p className="text-sm text-ink">Product photo</p>
               <p className="text-xs text-faint">Handbag, 1 of 3</p>
@@ -142,7 +142,7 @@ export default function Promote() {
           </div>
           <div
             aria-hidden="true"
-            className="pr-script glass absolute right-[-6%] top-[36%] hidden w-[min(290px,46%)] rounded-2xl p-5 md:block"
+            className="pr-script glass absolute right-0 top-[36%] hidden w-[min(290px,46%)] rounded-2xl p-5 md:block wide:right-[-6%]"
           >
             <p className="text-xs text-faint">Script</p>
             <div className="mt-1.5 space-y-1 text-[0.8rem] leading-snug md:text-[0.92rem]">

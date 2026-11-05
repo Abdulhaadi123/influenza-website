@@ -21,9 +21,14 @@ export default function InsideApp() {
       const phones = gsap.utils.toArray<HTMLElement>(".ia-phone");
       const turn = () => {
         const mid = window.innerWidth / 2;
-        phones.forEach((el) => {
+        // Read every position first, then write: reading between writes would make the browser lay the page out
+        // again once per phone, on every scroll tick.
+        const offs = phones.map((el) => {
           const r = el.getBoundingClientRect();
-          const off = (r.left + r.width / 2 - mid) / mid; // -1 … 1 across the screen
+          return (r.left + r.width / 2 - mid) / mid; // -1 … 1 across the screen
+        });
+        phones.forEach((el, i) => {
+          const off = offs[i];
           gsap.set(el, {
             rotationY: gsap.utils.clamp(-38, 38, -off * 34),
             scale: 1 - Math.min(Math.abs(off), 1) * 0.1,

@@ -147,7 +147,7 @@ export default function Motion() {
           {/* the video you pick */}
           <div className="mo-driver glass absolute left-0 top-0 aspect-[3/4] w-[36%] overflow-hidden rounded-2xl md:left-[-6%] md:w-[34%]">
             <Skeleton width={4} className="absolute inset-x-0 bottom-[8%] mx-auto h-[78%] w-auto text-lavender" />
-            <p className="absolute bottom-2 left-2 rounded-full bg-night/70 px-2.5 py-1 text-[0.7rem] text-ink">Your video</p>
+            <p className="absolute bottom-2 left-2 rounded-full bg-night/70 px-2.5 py-1 text-xs text-ink">Your video</p>
           </div>
 
           {/* the app's Motion screen */}

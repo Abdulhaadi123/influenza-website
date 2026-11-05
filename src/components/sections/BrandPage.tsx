@@ -21,7 +21,9 @@ export function Manifesto() {
         alt=""
         aria-hidden="true"
         loading="lazy"
-        className="float pointer-events-none absolute right-[-8vw] top-[8vh] w-[44vw] max-w-[620px] opacity-60 blur-[1px] md:right-[4vw]"
+        width={336}
+        height={336}
+        className="float pointer-events-none absolute right-[-8vw] top-[8vh] w-[44vw] max-w-[620px] opacity-60 blur-[1px] md:right-[4vw] md:top-[2vh] md:w-[34vw] md:max-w-[520px]"
       />
       <div className={`relative ${wrap}`}>
         <h2
@@ -56,9 +58,9 @@ export function UseCases() {
                   className="h-full w-full object-cover object-top transition-transform duration-[1.2s] ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-                  <h3 className="text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{u.title}</h3>
-                  <p className="mt-2 max-w-[30ch] leading-relaxed text-dim">{u.body}</p>
+                <div className="absolute inset-x-0 bottom-0 p-6 md:p-5 lg:p-8">
+                  <h3 className="text-2xl font-semibold tracking-[-0.03em] md:text-xl lg:text-3xl">{u.title}</h3>
+                  <p className="mt-2 max-w-[30ch] leading-relaxed text-dim md:text-sm lg:text-base">{u.body}</p>
                 </div>
               </div>
             </li>
@@ -126,22 +128,25 @@ export function Packs() {
           {PACKS.map((p, i) => (
             <div key={p.credits} data-reveal>
               <Tilt className="h-full">
-                <div className="glass relative h-full overflow-hidden rounded-[2rem] p-8 md:p-10">
+                <div className="glass relative h-full overflow-hidden rounded-[2rem] p-8 md:p-6 lg:p-10">
                   <img
                     src={PACK_ORBS[i]}
                     alt=""
                     aria-hidden="true"
+                    width={400}
+                    height={400}
                     loading="lazy"
+                    decoding="async"
                     className="float absolute right-[-12%] top-[-10%] w-[55%] opacity-90"
                     style={{ animationDelay: `${-i * 2}s` }}
                   />
-                  <p className="relative mt-20 text-[clamp(3.2rem,6vw,5.4rem)] font-semibold leading-none tracking-[-0.05em] md:mt-28">
+                  <p className="relative mt-20 text-[clamp(3.2rem,6vw,5.4rem)] font-semibold leading-none tracking-[-0.05em] md:mt-28 md:text-[clamp(2.2rem,4.8vw,5.4rem)]">
                     {p.credits}
                   </p>
                   <p className="relative mt-2 text-lg text-dim">credits</p>
-                  <div className="relative mt-10 flex items-end justify-between border-t border-white/10 pt-6">
-                    <p className="text-4xl font-medium tracking-[-0.03em]">{p.price}</p>
-                    <p className="text-sm text-faint">{p.perThousand} per 1,000</p>
+                  <div className="relative mt-10 flex flex-wrap items-end justify-between gap-x-3 gap-y-1 border-t border-white/10 pt-6">
+                    <p className="text-4xl font-medium tracking-[-0.03em] md:text-3xl lg:text-4xl">{p.price}</p>
+                    <p className="whitespace-nowrap text-sm text-faint">{p.perThousand} per 1,000</p>
                   </div>
                 </div>
               </Tilt>
@@ -150,7 +155,9 @@ export function Packs() {
         </div>
         <ul className="mt-10 grid max-w-[1000px] gap-3 leading-relaxed text-dim md:grid-cols-2 md:gap-10">
           <li data-reveal>Credits are set aside when a generation starts, and given back if it fails or is blocked.</li>
-          <li data-reveal>Bought in the app through Google Play. Prices are in US dollars; Google Play shows yours before you pay.</li>
+          <li data-reveal>
+            Bought inside the app, through your phone&rsquo;s store. Prices here are in US dollars; the store shows the price in your currency before you pay.
+          </li>
         </ul>
       </div>
     </section>
@@ -213,8 +220,8 @@ const TRUST = [
 export function Trust() {
   return (
     <section id="privacy" className="py-[14vh]">
-      <div className={`${wrap} grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-20`}>
-        <h2 data-reveal className={`${h2} md:sticky md:top-28 md:self-start`}>
+      <div className={`${wrap} grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20`}>
+        <h2 data-reveal className={`${h2} lg:sticky lg:top-28 lg:self-start`}>
           Private by design.
         </h2>
         <ul className="grid gap-x-12 gap-y-14 sm:grid-cols-2">
@@ -234,7 +241,7 @@ export function Trust() {
 export function Faq() {
   return (
     <section id="faq" className="py-[14vh]">
-      <div className={`${wrap} grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-20`}>
+      <div className={`${wrap} grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20`}>
         <div data-reveal>
           <h2 className={h2}>Questions</h2>
           <p className="mt-5 max-w-[30ch] leading-relaxed text-dim md:text-lg">
@@ -303,7 +310,10 @@ export function GetApp() {
             src="img/orb-sphere.webp"
             alt=""
             aria-hidden="true"
+            width={402}
+            height={402}
             loading="lazy"
+            decoding="async"
             className="float pointer-events-none absolute -left-4 bottom-[8%] w-[22%] max-w-[130px] md:-left-10"
           />
         </div>
@@ -313,23 +323,25 @@ export function GetApp() {
 }
 
 function FooterCol({ title, links }: { title: string; links: [string, string][] }) {
+  // Every link is a 44 px tall target, the size a thumb can hit.
+  const item = "inline-flex min-h-11 items-center text-left text-dim transition-colors hover:text-ink";
   return (
-    <div>
+    <nav aria-label={title}>
       <h3 className="text-sm text-faint">{title}</h3>
-      <ul className="mt-4 space-y-3">
+      <ul className="mt-2">
         {links.map(([label, href]) => (
           <li key={label}>
             {href === "#early-access" ? (
-              <EarlyAccessButton className="text-left text-dim transition-colors hover:text-ink">{label}</EarlyAccessButton>
+              <EarlyAccessButton className={item}>{label}</EarlyAccessButton>
             ) : (
-              <a className="text-dim transition-colors hover:text-ink" href={href}>
+              <a className={item} href={href}>
                 {label}
               </a>
             )}
           </li>
         ))}
       </ul>
-    </div>
+    </nav>
   );
 }
 
@@ -375,7 +387,9 @@ export function Footer() {
       </div>
       <div className={`${wrap} mt-14 flex flex-col gap-2 text-xs text-faint md:flex-row md:justify-between`}>
         <p>© 2026 {OPERATOR_NAME}. Influenza AI is made by {OPERATOR_NAME}.</p>
-        <p>Images on this page are AI-generated. Google Play is a trademark of Google LLC. App Store is a service mark of Apple Inc.</p>
+        <p>
+          Images on this page are AI-generated. Google Play and Android are trademarks of Google LLC. iPhone and App Store are trademarks or service marks of Apple Inc.
+        </p>
       </div>
       <p
         aria-hidden="true"
