@@ -106,6 +106,10 @@ emails and what is in them, the name kept out of the visitor's mail, the once-a-
 clicks, bad input, the limits, the mail server refusing, a server with no settings, the pages and the
 search files. Nothing leaves the machine.
 
+The run leaves Next's cache of the pages it served in `dist/.next/server/route-cache`. Before zipping
+`dist/` to send it, run `node scripts/make-dist.mjs` again (it rebuilds `dist/` from the last build,
+no new build needed), or zip first and test afterwards.
+
 ## What is on the page
 
 | Section | File |
@@ -117,9 +121,16 @@ search files. Nothing leaves the machine.
 | Product Videos (a clip that plays with the scroll) | `Promote.tsx` |
 | Motion Copy (dancing figure, pose tracking) | `Motion.tsx` |
 | Inside the app (real screens, sideways scroll) | `InsideApp.tsx` |
-| Statement, Made for, How it works, Credit packs, Privacy, Questions, Store buttons, Footer | `BrandPage.tsx` |
+| Statement, Made for, How it works, Credit packs, Privacy, Questions, the closing "Be first in line" panel, Footer | `BrandPage.tsx` (their styles are the last block of `globals.css`) |
 
-Words, prices and links that may change live in `src/lib/site.ts`.
+Words, prices and links that may change live in `src/lib/site.ts`. The Credit packs cards are drawn
+from the `PACKS` there: one orb per smallest-pack of credits, and the saving worked out against the
+dearest rate, so a new price or size changes the cards with no other edit (the layout is made for
+three packs).
+
+Every pressable thing shows the hand cursor: Tailwind 4 leaves a `<button>` with the arrow, so
+`globals.css` has one base rule for buttons, summaries and radio labels. A new clickable element
+that is not one of those needs `cursor: pointer` of its own.
 
 ## Business details
 
@@ -168,14 +179,19 @@ advice.
 
 ## Images (`public/img/`)
 
-- `look-*.webp`, `hero-neon.webp`, `product-bag.webp`, `orb-*.webp`: from the app's own
-  Figma design ("Influenza App"). A designer's monogram on the black handbag was painted
-  out (it resembled a real fashion brand's logo). Confirm the designer's images may be used
-  publicly.
+- `look-neon.webp`, `look-beige.webp`, `look-white.webp`, `hero-neon.webp`, `product-bag.webp`,
+  `orb-*.webp`: from the app's own Figma design ("Influenza App"). A designer's monogram on the
+  black handbag was painted out (it resembled a real fashion brand's logo). Confirm the
+  designer's images may be used publicly.
+- `look-lounge.webp` (the "Deep plum" look): generated on 2026-11-05 with Figma's image generator
+  (model gpt-image-2.5-flare) to replace an earlier cream-suit photo. The original PNG and the
+  prompt are in `../influenza-site-assets/work/look-lounge.original.png` and `look-lounge.prompt.txt`.
+  Replacing a look under a new file name also keeps browsers and any CDN in front of the site
+  from showing the old picture.
 - `look-*-sm.webp`: 320 px wide copies of the four looks, for the places that show them tiny (the
   marquee's circles, the hero chip, the reference-photo thumbnail). They are generated: after
-  replacing a `look-*.webp`, run `node scripts/make-thumbs.mjs`. `look-seated.webp` had its nose
-  retouched (the original is in `../influenza-site-assets/work/look-seated.original.webp`).
+  replacing a `look-*.webp`, run `node scripts/make-thumbs.mjs` (it does not delete the copy of
+  a look you have removed).
 - `app-profile/videos/motion/gallery.webp`: real app screenshots (influencer "Nova Prime").
 - `app-home.webp`, `app-create.webp`: the design's frames; the "Pro" badge was removed from
   Home because the app has no Pro tier.

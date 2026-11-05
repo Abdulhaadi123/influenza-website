@@ -52,7 +52,8 @@ export const BRAND = "Influenza AI";
  * Imagery: the influencer photos come from the app's own Figma design (file
  * "Influenza App"), the phone screens from the real app (design-reference/e2e-shots)
  * and the design's Home and Create frames. "Nova Prime" is the influencer in those
- * app screenshots.
+ * app screenshots. The one exception is look-lounge.webp, generated with Figma's image
+ * generator on 2026-11-05 (prompt and original: ../influenza-site-assets/work/look-lounge.*).
  */
 export const INFLUENCER = "Nova Prime";
 
@@ -71,10 +72,10 @@ export const LOOKS = [
     alt: "The same influencer in a beige trouser suit, holding a white handbag",
   },
   {
-    src: "img/look-seated.webp",
-    thumb: "img/look-seated-sm.webp",
-    label: "Lounge",
-    alt: "The same influencer seated in a cream suit, smiling at the camera",
+    src: "img/look-lounge.webp",
+    thumb: "img/look-lounge-sm.webp",
+    label: "Deep plum",
+    alt: "The same influencer seated in a deep plum suit, smiling at the camera",
   },
   {
     src: "img/look-white.webp",
@@ -96,7 +97,7 @@ export const APP_SCREENS = [
 
 export const USE_CASES = [
   { title: "Brands", body: "Give every launch the same recognisable face.", src: "img/look-beige.webp" },
-  { title: "Online stores", body: "Turn a product photo into a video where someone presents it.", src: "img/look-seated.webp" },
+  { title: "Online stores", body: "Turn a product photo into a video where someone presents it.", src: "img/look-lounge.webp" },
   { title: "Creators and agencies", body: "Run several influencers from one account, each with a gallery of their own.", src: "img/look-white.webp" },
 ];
 

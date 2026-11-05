@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "node init && next dev --turbopack",
     "prebuild": "node scripts/check-legal.mjs",
-    "build": "next build --turbopack",
-    "start": "next start",
+    "build": "node init && next build --turbopack",
+    "start": "node init && next start",
     "lint": "eslint",
     "dist": "npm run build && node scripts/make-dist.mjs",
     "test:e2e": "node --test scripts/early-access.e2e.test.mjs"
